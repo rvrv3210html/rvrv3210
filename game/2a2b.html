@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rvrv3210小工具-2a2b</title>
+    <style>
+        #Timer {
+            display: none;
+        }
+        /* 將背景色獨立套用到 body */
+        body {
+            background-color: #1abed4;
+            font-family: sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+
+        /* 預設隱藏筆記區塊 */
+        #notes {
+            display: none;
+        }
+        
+        /* 計算機主體容器 */
+        #Computer2 , #game div {
+            max-width: 450px;
+            margin: 20px auto;
+            background-color: #2c3e50;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        /* 顯示框：跨滿所有網格欄位 */
+        input#display {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 65px;
+            font-size: clamp(20px, 5vw, 32px);
+            text-align: right;
+            padding: 5px 15px;
+            box-sizing: border-box;
+            background-color: #1e1e1e;
+            color: #00ffcc;
+            border: 2px solid #444;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        /* 鍵盤網格 */
+        .keypad{
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #downloadSh button { 
+            font-size: 25px;
+            color: #644545;
+            background: linear-gradient(to right,#ff0000,#ff8800,#ffff00,#00ff00,#00ffff,#0000ff,#aa00aa);
+            border-radius: 20px;   
+            transition: 1s;
+            text-align: center;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        #downloadSh button:hover {
+            color: #000;         
+        }
+        button:active {
+            background-color: #bcda14;
+            transform: scale(0.95);        
+        }
+
+        .keypad button {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            font-size: clamp(16px, 4vw, 22px);
+            cursor: pointer;
+            background-color: #34495e;
+            color: #fff;
+            border: 1px solid #4e6d8c;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: background-color 0.1s, transform 0.1s;
+        }
+
+        .keypad button:hover {
+            background-color: #4e6d8c;
+        }
+
+        .keypad button:active {
+            background-color: #1abc9c;
+            transform: scale(0.95);
+        }
+        /* 跑馬燈 */
+        #Marquee {
+            width: 100%;         
+            overflow: hidden;
+            border: 1px solid #000;
+            white-space: nowrap;
+            font-size: 30px;
+            box-shadow: inset 0 0 10px #0009;
+            position: relative;
+        }
+        #Marquee h3 {
+            display: inline-block;
+            margin: 5px 0;
+            animation: marqueeScroll 20s linear infinite;  
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+    <h1 id="headerContainer">
+        <span id="pageTitle">2A2B</span> 
+         現在時間: <b id="time" style="font-size: 0.8em; margin-left: 10px;"></b>
+        <div id="Marquee">
+            <h3>最新小工具<t style="color: yellow;">(v6)</t>於2026/11/17閃亮登場! 歡迎來到rvrv3210小工具 訂閱rvrv3210，網址:<a href="https://www.youtube.com/@George-j9g1j">https://www.youtube.com/@George-j9g1j</a></h3>
+        </div>
+    </h1>
+
+    <input
+        type="number"
+        min="1000"
+        max="9999"
+        id="abnumber"
+        placeholder="輸入4個數字"
+    >
+    <h2>輸出:</h2>
+    <h2 id="puiet">輸入4個數字</h2>
+
+    <button onclick="Check()">檢查</button>
+    <a href="https://rvrv3210html.github.io/rvrv3210/tool.htm"><button>回首頁</button></a>
+    <script>
+        const abnumber = document.getElementById("abnumber");
+        const puiet = document.getElementById("puiet");
+
+        // 產生四個不重複的數字
+        const first = String(Math.floor(Math.random() * 9) + 1);
+
+        let digits = "0123456789"
+            .replace(first, "")
+            .split("");
+
+        digits.sort(() => Math.random() - 0.5);
+
+        const answer = first + digits.slice(0, 3).join("");
+
+        console.log("答案：", answer);
+
+        function Check() {
+            const guess = abnumber.value;
+
+            // 檢查是否為四位數
+            if (!/^\d{4}$/.test(guess)) {
+                puiet.textContent = "請輸入4個數字！";
+                puiet.style.color = "#ff0000";
+                return;
+            }
+
+            // 檢查是否有重複數字
+            if (new Set(guess).size !== 4) {
+                puiet.textContent = "不能輸入重複數字！";
+                puiet.style.color = "#ff0000";
+                return;
+            }
+
+            let a = 0;
+            let b = 0;
+
+            // 逐一比較四個位置
+            for (let n = 0; n < 4; n++) {
+
+                if (guess[n] === answer[n]) {
+                    a++;
+                } else if (answer.includes(guess[n])) {
+                    b++;
+                }
+
+            }
+
+            puiet.textContent = a + "A" + b + "B";
+            puiet.style.color = "#000";
+
+            if (a === 4) {
+                puiet.textContent = "答對了！4A0B 🎉";
+            }
+        }
+        
+        function formatTime(seconds) {
+            const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(seconds % 60).padStart(2, '0');
+            return `${hrs}:${mins}:${secs}`;
+        }
+
+        // 即時時鐘
+        function time() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById("time").textContent = timeString;
+        }
+        setInterval(time, 1000);
+    </script>
+</body>
+</html>

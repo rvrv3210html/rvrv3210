@@ -130,7 +130,7 @@
         <span id="pageTitle"></span> 
          現在時間: <b id="time" style="font-size: 0.8em; margin-left: 10px;"></b>
         <div id="Marquee">
-            <h3>最新小工具<t style="color: yellow;">(v7)</t>於2026/12/4閃亮登場! 歡迎來到rvrv3210小工具 訂閱rvrv3210，網址:<a href="https://www.youtube.com/@George-j9g1j">https://www.youtube.com/@George-j9g1j</a></h3>
+            <h3>最新小工具<t style="color: yellow;">(v6)</t>於2026/11/17閃亮登場! 歡迎來到rvrv3210小工具 訂閱rvrv3210，網址:<a href="https://www.youtube.com/@George-j9g1j">https://www.youtube.com/@George-j9g1j</a></h3>
         </div>
     </h1>
     <hr>
@@ -233,7 +233,7 @@
         <button onclick="openshowIndex()">返回首頁</button><br><br>
         <button onclick="openshownew()">其他小工具</button>
     </div>
-    
+    <div id=""></div>
     <!-- QR Code 頁面 -->
     <div id="qrcode">
         <h3>產生 QR Code</h3>
@@ -281,11 +281,21 @@
         <button onclick="openshowIndex()">返回首頁</button><br><br>
         <button onclick="openshownew()">其他小工具</button>        
     </div>
-
+    <div id="Counter">
+        <p id="a">0</p>
+        <button onclick="a()">+</button><br>
+        <button onclick="educe()">-</button><br>
+        <button onclick="two()">*2</button><br>
+        <button onclick="Remake()">重製</button><br>
+        <button onclick=""></button><br>
+        <button onclick="openshowIndex()">返回首頁</button><br><br>
+        <button onclick="openshownew()">其他小工具</button>        
+    </div>
     <!-- 底部導覽列與下載按鈕 -->
     <div id="new">
         <button id="bnotes" onclick="openshowNotes()">筆記</button>
         <button onclick="openshowComputer()" id="bComputer">計算機</button>
+        <button onclick="openCounter()" id="brecord">計數器</button>
         <button onclick="openshowTimer()" id="bTimer">計時器</button>
         <button onclick="openqrcode()" id="bqrcode">生成QR Code</button>
         <button onclick="openrecord()" id="brecord">紀錄/隨機抽籤</button>
@@ -293,7 +303,7 @@
         <button onclick="opensettings()" id="bsettings">設定</button>
         <br><br>
         <button style="font-size: 20px; padding: 10px 20px; background-color: #27ae60; color: white; border-radius: 8px; border: none; cursor: pointer;" onclick="download7z()">
-            下載 rpt.exe 桌面版(此版本為測試版)
+            下載 Desktop .exe 桌面版(此版本為測試版)
         </button>
         <p id="status"></p>
     </div>
@@ -322,7 +332,7 @@
         let timerInterval = null;
         let totalSeconds = 0;
         let record = [];
-
+        let n = 0
         function openshowNotes() {
             close();
             document.getElementById('pageTitle').innerHTML = '筆記';
@@ -331,7 +341,7 @@
 
         function openshowIndex() {
             close();
-            document.getElementById('pageTitle').innerHTML = '首頁<t style="color: yellow;">(v7)</t>';
+            document.getElementById('pageTitle').innerHTML = '首頁<t style="color: yellow;">(v6)</t>';
             document.getElementById('new').style.display = 'block';
         }
 
@@ -352,7 +362,11 @@
             document.getElementById('pageTitle').innerHTML = '設定';
             document.getElementById('settings').style.display = 'block';
         }
-
+        function openCounter(){
+            close();
+            document.getElementById('pageTitle').innerHTML = '計數器';
+            document.getElementById('Counter').style.display = 'block';            
+        }
         function openqrcode(){
             close();
             document.getElementById('pageTitle').innerHTML = '生成QR Code';
@@ -385,6 +399,7 @@
             document.getElementById('Computer').style.display = 'none';
             document.getElementById('settings').style.display = 'none';
             document.getElementById('qrcode').style.display = 'none'; 
+            document.getElementById('Counter').style.display = 'none';            
             document.getElementById('Timer').style.display = 'none';            
         }
 
@@ -826,7 +841,7 @@
 
                 // 指定伺服器上的檔案
                 const response = await fetch(
-                    "https://raw.githubusercontent.com/rvrv3210html/rvrv3210/main/downloads/rpt.7z"
+                    "https://raw.githubusercontent.com/rvrv3210html/rvrv3210/main/downloads/rvrv3210%E5%B0%8F%E5%B7%A5%E5%85%B7.7z"
                 );
 
                 // 檢查是否成功
@@ -865,6 +880,25 @@
                 console.error("7z 下載錯誤：", error);
 
             }
+        }
+        function Result(n){
+            document.getElementById('a').innerHTML = n;
+        }
+        function a(){
+            n += 1
+            Result()
+        }
+        function educe(){
+            n -= 1
+            Result()
+        }
+        function Remake(){
+            n = 0
+            Result()
+        }
+        function two(){
+            n *= 2
+            Result()   
         }
         loadNoteFromWeb();
         setInterval(time, 1000);
